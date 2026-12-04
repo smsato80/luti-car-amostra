@@ -418,5 +418,78 @@
 })();
 </script>
 <script>function toggleTheme(){var h=document.documentElement;var next=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',next);try{localStorage.setItem('luti-theme',next);}catch(e){}}</script>
+<style id="fx-style">
+/* ===== Camada de efeitos premium (somente apresentação; conteúdo intacto) ===== */
+html.fx-on .fx-rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.22,.61,.21,1),transform .8s cubic-bezier(.22,.61,.21,1)}
+html.fx-on .fx-rv.fx-in{opacity:1;transform:none}
+html.fx-on .hero-txt .fx-rv{transform:translateY(16px)}
+html.fx-on .hero img{animation:fxKen 16s ease-in-out infinite alternate}
+@keyframes fxKen{from{transform:scale(1)}to{transform:scale(1.055)}}
+.hero h1{letter-spacing:-.015em;text-wrap:balance}
+.hero-txt h1{color:#fff;text-shadow:0 1px 16px rgba(0,0,0,.5)}
+.sec-head h2{text-wrap:balance}
+.topbar{transition:box-shadow .35s ease}
+.topbar.fx-shadow{box-shadow:0 10px 28px rgba(0,0,0,.28)}
+@media (hover:hover) and (pointer:fine){
+  article.car{transition:transform .45s cubic-bezier(.22,.61,.21,1),box-shadow .45s ease}
+  article.car:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(0,0,0,.22)}
+  article.car img{transition:transform .8s cubic-bezier(.22,.61,.21,1)}
+  article.car:hover img{transform:scale(1.045)}
+  .chip{transition:border-color .3s ease,transform .3s ease}
+  .chip:hover{transform:translateY(-1px)}
+  .btn{position:relative;overflow:hidden}
+  .btn::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);transition:left .7s ease;pointer-events:none}
+  .btn:hover::after,.btn:focus-visible::after{left:125%}
+}
+@media (prefers-reduced-motion: reduce){
+  html.fx-on .fx-rv{opacity:1;transform:none;transition:none}
+  html.fx-on .hero img{animation:none}
+  article.car,article.car img,.chip,.btn::after{transition:none}
+}
+</style>
+<script id="fx-script">
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var targets = [];
+  function collect(sel){ document.querySelectorAll(sel).forEach(function(el){ if(targets.indexOf(el)<0) targets.push(el); }); }
+  collect('.hero-txt > *'); collect('.chips .chip'); collect('.sec-head');
+  collect('article.car'); collect('.chat .msg'); collect('.conecta-frame-wrap');
+  collect('#proposta .painel'); collect('#proposta .preco-box'); collect('footer');
+  if(!targets.length) return;
+  document.documentElement.classList.add('fx-on');
+  /* atraso em cascata: hero e grade de carros */
+  document.querySelectorAll('.hero-txt > *').forEach(function(el,i){ el.style.transitionDelay = (i*0.11)+'s'; });
+  document.querySelectorAll('.chips .chip').forEach(function(el,i){ el.style.transitionDelay = (0.3+i*0.09)+'s'; });
+  document.querySelectorAll('.grid').forEach(function(g){
+    g.querySelectorAll('article.car').forEach(function(el,i){ el.style.transitionDelay = Math.min(i*0.07,0.42)+'s'; });
+  });
+  targets.forEach(function(el){ el.classList.add('fx-rv'); });
+  function show(el){ el.classList.add('fx-in'); }
+  function showAll(){ targets.forEach(show); }
+  if(reduce){ showAll(); return; }
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ show(e.target); io.unobserve(e.target); } });
+    },{threshold:0});
+    targets.forEach(function(el){ io.observe(el); });
+  } else { showAll(); }
+  function sweepVisible(){
+    targets.forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if(r.top < window.innerHeight && r.bottom > 0) show(el);
+    });
+  }
+  sweepVisible();
+  window.addEventListener('load', sweepVisible);
+  setTimeout(sweepVisible, 1800);
+  setTimeout(sweepVisible, 4000);
+  setTimeout(showAll, 7000); /* rede final: nada fica invisível */
+  var bar = document.querySelector('.topbar');
+  if(bar){
+    var onScroll = function(){ bar.classList.toggle('fx-shadow', window.scrollY > 8); };
+    window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  }
+})();
+</script>
 </body>
 </html>
