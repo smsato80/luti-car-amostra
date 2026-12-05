@@ -335,7 +335,7 @@
   <!-- ============ PROPOSTA ============ -->
   <section id="proposta">
     <div class="sec-head"><span class="sec-tag">Parte 4</span><h2>Proposta para a ルチカー</h2></div>
-    <p class="sec-sub">A loja entra como loja fundadora: uma das primeiras da região a rodar o sistema. Preço menor que a tabela, travado por 6 meses, em troca de opinião sincera durante o uso e um depoimento no final, se estiver satisfeito.</p>
+    <p class="sec-sub">A loja entra como loja fundadora: uma das primeiras da região a rodar o sistema, em troca de opinião sincera durante o uso e um depoimento no final, se estiver satisfeito.</p>
 
     <div class="cols">
       <div class="painel">
@@ -360,8 +360,8 @@
     </div>
 
     <div class="preco-box">
-      <p class="grande">Loja fundadora: <span>¥98.000</span> de implantação + <span>¥14.800</span> por mês</p>
-      <p style="color:var(--muted); margin-top:6px;">Preço travado por 6 meses. Tabela normal: ¥150.000 de implantação + ¥19.800 por mês. Primeira versão no ar em até 7 dias depois de receber fotos e lista dos carros.</p>
+      <p class="grande"><span>¥500.000</span> de implantação + <span>¥30.000</span> por mês</p>
+      <p style="color:var(--muted); margin-top:6px;">Primeira versão no ar em até 7 dias depois de receber fotos e lista dos carros.</p>
     </div>
     <a class="btn btn-green" href="#site">Voltar e ver o site de novo</a>
   </section>
@@ -418,196 +418,195 @@
 })();
 </script>
 <script>function toggleTheme(){var h=document.documentElement;var next=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',next);try{localStorage.setItem('luti-theme',next);}catch(e){}}</script>
-<style id="fx-style">
-/* ===== Camada de efeitos premium (somente apresentação; conteúdo intacto) ===== */
-html.fx-on .fx-rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.22,.61,.21,1),transform .8s cubic-bezier(.22,.61,.21,1)}
-html.fx-on .fx-rv.fx-in{opacity:1;transform:none}
-html.fx-on .hero-txt .fx-rv{transform:translateY(16px)}
-html.fx-on .hero img{animation:fxKen 16s ease-in-out infinite alternate}
-@keyframes fxKen{from{transform:scale(1)}to{transform:scale(1.055)}}
-.hero h1{letter-spacing:-.015em;text-wrap:balance}
-.hero-txt h1{color:#fff;text-shadow:0 1px 16px rgba(0,0,0,.5)}
-.sec-head h2{text-wrap:balance}
+<style id="u2-style">
+/* ===== LUTI CAR ULTRA 2: redesign visual completo (somente apresentacao) ===== */
+.wrap{max-width:1140px;padding:0 20px 84px}
+.topbar-in{max-width:1140px;padding:14px 20px 0}
+.brand-row{padding-bottom:12px;gap:12px}
+.brand-badge{font-size:16px;padding:8px 14px;border-radius:12px}
+.demo-pill{padding:6px 14px}
+.tab{padding:14px 18px;font-size:15.5px;border-bottom:3px solid transparent}
+section{padding-top:76px}
+.sec-head{gap:14px;margin-bottom:12px;align-items:center}
+.sec-tag{display:inline-block;border:1.5px solid var(--yellow);border-radius:999px;padding:4px 12px;font-size:12px;letter-spacing:.16em}
+.sec-head h2{font-size:clamp(30px,4.6vw,44px);line-height:1.05;letter-spacing:-.02em;font-weight:800}
+.sec-sub{font-size:17px;line-height:1.65;max-width:680px;margin-bottom:26px}
+.aviso{border-radius:14px;padding:14px 18px;font-size:14.5px;margin-top:22px}
+h3{font-size:22px;letter-spacing:-.01em}
+/* hero: composicao editorial, foto alta, veu profundo */
+.hero{border-radius:26px;border:none;box-shadow:0 30px 60px rgba(11,61,51,.28)}
+.hero img{height:clamp(340px,54vw,500px)}
+.hero-txt{padding:90px 36px 30px;background:linear-gradient(transparent,rgba(4,26,20,.62) 46%,rgba(4,26,20,.94))}
+.hero-txt .loja{font-size:14px;letter-spacing:.24em;font-weight:700}
+.hero-txt .loja::before{content:"";display:inline-block;width:36px;height:2px;background:currentColor;vertical-align:middle;margin-right:12px}
+.hero-txt h1{font-size:clamp(38px,6.2vw,64px);line-height:1.0;letter-spacing:-.025em;font-weight:800;max-width:12ch}
+.hero-txt p{font-size:17.5px;line-height:1.55;max-width:540px;color:#e6f2ec}
+.hero-txt h1{color:#ffffff;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+/* faixa de prova: chips viram placa sobreposta ao hero */
+.chips{position:relative;z-index:3;margin:-30px 22px 0;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 20px;box-shadow:0 18px 36px rgba(11,61,51,.16);gap:0}
+.chip{background:transparent;border:none;border-radius:0;padding:4px 18px 4px 0;margin-right:18px;border-right:1px solid var(--line);font-size:14.5px}
+.chip:last-child{border-right:none;margin-right:0;padding-right:0}
+.chip b{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:2px}
+/* estoque */
+.grid{grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:20px}
+.car{border-radius:20px}
+.car img{height:204px}
+.car-in{padding:20px 22px 22px}
+.car .nome{font-size:20px}
+.car .spec{font-size:14.5px;margin:4px 0 10px}
+.car .preco{font-size:25px;letter-spacing:-.01em;margin-bottom:14px}
+.nota{font-size:14px;line-height:1.6}
+.btn{border-radius:999px;padding:12px 22px;font-size:15.5px;transition:transform .35s cubic-bezier(.2,.9,.3,1.4),box-shadow .35s ease}
+.btn-green{box-shadow:0 8px 20px rgba(37,211,102,.28)}
+/* paineis e formulario */
+.painel{border-radius:20px;padding:26px}
+.campo{border-radius:12px;padding:14px 16px}
+.form-grid{gap:12px;margin-bottom:16px}
+/* sistema (camada externa; o iframe e seu conteudo nao sao tocados) */
+.kpi{border-radius:20px;padding:20px}
+.kpi .num{font-size:34px}
+/* chat */
+.chat{max-width:760px}
+.msg{border-radius:18px;padding:16px 20px;font-size:16px;line-height:1.6}
+.msg-q{border-radius:18px 18px 4px 18px}
+.msg-a{border-radius:18px 18px 18px 4px;border-left:5px solid var(--yellow)}
+/* proposta */
+.preco-box{background:var(--topbar);border:none;border-radius:22px;padding:32px;box-shadow:0 24px 48px rgba(11,61,51,.25)}
+.preco-box .grande{color:#ffffff;font-size:clamp(23px,3.6vw,32px);line-height:1.25}
+.preco-box .grande span{color:var(--mint)}
+.preco-box p[style]{color:#cfe6da !important}
+.lista li{padding:9px 0 9px 24px}
+footer{margin-top:76px;padding:28px 0 8px;font-size:14.5px;line-height:1.7}
+/* grao sutil sobre o fundo (decorativo) */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;background-image:radial-gradient(rgba(14,122,95,.055) 1px,transparent 1px);background-size:22px 22px}
+.topbar{z-index:40}
+.wrap{position:relative;z-index:1}
+/* regua de leitura (elemento vazio criado pelo script) */
+#u2-progress{position:fixed;top:0;left:0;width:100%;height:3px;background:var(--yellow);transform:scaleX(0);transform-origin:0 50%;z-index:80;pointer-events:none}
+/* porta adentro: duas folhas decorativas sobre o hero, abertas pelo script */
+html.u2-doors .hero::before,html.u2-doors .hero::after{content:"";position:absolute;top:0;bottom:0;width:50.6%;z-index:6;pointer-events:none;background:linear-gradient(160deg,#0e5c47,#0b3d33 70%);transition:transform 1.15s cubic-bezier(.72,0,.18,1) .12s}
+html.u2-doors .hero::before{left:0;transform-origin:0 50%;border-right:3px solid var(--mint)}
+html.u2-doors .hero::after{right:0;transform-origin:100% 50%}
+html.u2-doors.u2-open .hero::before,html.u2-doors.u2-open .hero::after{transform:scaleX(0)}
+/* reveals endurecidos: nada nasce escondido; a classe so entra via script */
+html.u2-on .u2-rv{opacity:0;transform:translateY(26px);transition:opacity .85s cubic-bezier(.22,.61,.21,1),transform .85s cubic-bezier(.22,.61,.21,1)}
+html.u2-on .u2-rv.u2-in{opacity:1;transform:none}
+html.u2-on .hero img{animation:u2Ken 18s ease-in-out infinite alternate}
+@keyframes u2Ken{from{transform:scale(1)}to{transform:scale(1.05)}}
+article.car img{transition:transform .8s cubic-bezier(.22,.61,.21,1)}
 .topbar{transition:box-shadow .35s ease}
-.topbar.fx-shadow{box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.topbar.u2-shadow{box-shadow:0 12px 30px rgba(0,0,0,.30)}
 @media (hover:hover) and (pointer:fine){
   article.car{transition:transform .45s cubic-bezier(.22,.61,.21,1),box-shadow .45s ease}
-  article.car:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(0,0,0,.22)}
-  article.car img{transition:transform .8s cubic-bezier(.22,.61,.21,1)}
-  article.car:hover img{transform:scale(1.045)}
-  .chip{transition:border-color .3s ease,transform .3s ease}
-  .chip:hover{transform:translateY(-1px)}
+  article.car:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(11,61,51,.20)}
+  article.car:hover img{transform:scale(1.05)}
   .btn{position:relative;overflow:hidden}
   .btn::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);transition:left .7s ease;pointer-events:none}
   .btn:hover::after,.btn:focus-visible::after{left:125%}
 }
+@media (max-width:700px){
+  .chips{margin:-24px 10px 0;padding:14px 16px;gap:10px}
+  .chip{border-right:none;margin-right:0;padding:2px 0}
+  .hero-txt{padding:70px 20px 24px}
+  section{padding-top:58px}
+  .painel{padding:20px}
+  .preco-box{padding:24px 20px}
+}
+@media (max-width:560px){.hero img{height:300px}}
 @media (prefers-reduced-motion: reduce){
-  html.fx-on .fx-rv{opacity:1;transform:none;transition:none}
-  html.fx-on .hero img{animation:none}
-  article.car,article.car img,.chip,.btn::after{transition:none}
+  html.u2-on .u2-rv{opacity:1;transform:none;transition:none}
+  html.u2-on .hero img{animation:none}
+  article.car,article.car img,.btn{transition:none}
+  #u2-progress{display:none}
 }
 </style>
-<script id="fx-script">
+<script id="u2-script">
 (function(){
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var targets = [];
-  function collect(sel){ document.querySelectorAll(sel).forEach(function(el){ if(targets.indexOf(el)<0) targets.push(el); }); }
-  collect('.hero-txt > *'); collect('.chips .chip'); collect('.sec-head');
-  collect('article.car'); collect('.chat .msg'); collect('.conecta-frame-wrap');
-  collect('#proposta .painel'); collect('#proposta .preco-box'); collect('footer');
-  if(!targets.length) return;
-  document.documentElement.classList.add('fx-on');
-  /* atraso em cascata: hero e grade de carros */
-  document.querySelectorAll('.hero-txt > *').forEach(function(el,i){ el.style.transitionDelay = (i*0.11)+'s'; });
-  document.querySelectorAll('.chips .chip').forEach(function(el,i){ el.style.transitionDelay = (0.3+i*0.09)+'s'; });
-  document.querySelectorAll('.grid').forEach(function(g){
-    g.querySelectorAll('article.car').forEach(function(el,i){ el.style.transitionDelay = Math.min(i*0.07,0.42)+'s'; });
-  });
-  targets.forEach(function(el){ el.classList.add('fx-rv'); });
-  function show(el){ el.classList.add('fx-in'); }
-  function showAll(){ targets.forEach(show); }
-  if(reduce){ showAll(); return; }
-  if('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if(e.isIntersecting){ show(e.target); io.unobserve(e.target); } });
-    },{threshold:0});
-    targets.forEach(function(el){ io.observe(el); });
-  } else { showAll(); }
-  function sweepVisible(){
-    targets.forEach(function(el){
-      var r = el.getBoundingClientRect();
-      if(r.top < window.innerHeight && r.bottom > 0) show(el);
-    });
-  }
-  sweepVisible();
-  window.addEventListener('load', sweepVisible);
-  setTimeout(sweepVisible, 1800);
-  setTimeout(sweepVisible, 4000);
-  setTimeout(showAll, 7000); /* rede final: nada fica invisível */
-  var bar = document.querySelector('.topbar');
-  if(bar){
-    var onScroll = function(){ bar.classList.toggle('fx-shadow', window.scrollY > 8); };
-    window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
-  }
-})();
-</script>
-
-<style id="fxu-style">
-/* ===== Camada ULTRA SatoTech: Porta Adentro + Cortina + Botao Ima (so apresentacao) ===== */
-html.fxu-on .fxu-rv{opacity:0;transform:translateY(20px);transition:opacity .8s cubic-bezier(.22,.61,.21,1),transform .8s cubic-bezier(.22,.61,.21,1)}
-html.fxu-on .fxu-rv.fxu-in{opacity:1;transform:none}
-.fxu-word{display:inline-block;opacity:0;transform:translateY(.35em);transition:opacity .6s cubic-bezier(.22,.61,.21,1),transform .6s cubic-bezier(.22,.61,.21,1)}
-.fxu-word.fxu-in{opacity:1;transform:none}
-html.fxu-on img.fxu-curt{clip-path:inset(0 100% 0 0);transition:clip-path .95s cubic-bezier(.22,.61,.21,1)}
-html.fxu-on img.fxu-curt.fxu-in{clip-path:inset(0 0 0 0)}
-html.fxu-grain body::after{content:"";position:fixed;inset:0;z-index:9990;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E")}
-.fxu-door-wrap{position:fixed;inset:0;z-index:10000;display:flex;pointer-events:none}
-.fxu-door{flex:1 1 50%;background:linear-gradient(135deg,#0b3d33,#0e7a5f);transition:transform 1.15s cubic-bezier(.7,0,.2,1)}
-.fxu-door-l{border-right:3px solid #d3ad46}
-.fxu-door-wrap.fxu-open .fxu-door-l{transform:translateX(-103%)}
-.fxu-door-wrap.fxu-open .fxu-door-r{transform:translateX(103%)}
-.fxu-magnet{transition:transform .35s cubic-bezier(.2,.9,.3,1.4)}
-.fxu-pulse{animation:fxuPulse 2.4s ease-in-out infinite}
-@keyframes fxuPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
-@media (prefers-reduced-motion: reduce){
-  html.fxu-on .fxu-rv,.fxu-word{opacity:1;transform:none;transition:none}
-  html.fxu-on img.fxu-curt{clip-path:none;transition:none}
-  .fxu-pulse{animation:none}
-  .fxu-door-wrap{display:none}
-}
-</style>
-
-<script id="fxu-script">
-(function(){
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  "use strict";
+  var reduce=false;
+  try{ reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){}
+  /* modulo 1: reveals em cascata, observer limiar zero, varreduras e rede final */
+  try{
+    var targets=[];
+    function collect(sel){ document.querySelectorAll(sel).forEach(function(el){ if(targets.indexOf(el)<0) targets.push(el); }); }
+    collect('.hero-txt > *'); collect('.chips .chip'); collect('.sec-head'); collect('.sec-sub');
+    collect('article.car'); collect('#pedido'); collect('.chat .msg'); collect('.conecta-frame-wrap');
+    collect('#perguntas .nota'); collect('#proposta .painel'); collect('#proposta .preco-box'); collect('footer');
+    if(targets.length){
+      document.documentElement.classList.add('u2-on');
+      document.querySelectorAll('.hero-txt > *').forEach(function(el,i){ el.style.transitionDelay=(i*0.11)+'s'; });
+      document.querySelectorAll('.chips .chip').forEach(function(el,i){ el.style.transitionDelay=(0.25+i*0.09)+'s'; });
+      document.querySelectorAll('.grid').forEach(function(g){ g.querySelectorAll('article.car').forEach(function(el,i){ el.style.transitionDelay=Math.min(i*0.07,0.42)+'s'; }); });
+      targets.forEach(function(el){ el.classList.add('u2-rv'); });
+      var show=function(el){ el.classList.add('u2-in'); };
+      var showAll=function(){ targets.forEach(show); };
+      if(reduce){ showAll(); }
+      else{
+        if('IntersectionObserver' in window){
+          var io=new IntersectionObserver(function(entries){ entries.forEach(function(en){ if(en.isIntersecting){ show(en.target); io.unobserve(en.target); } }); },{threshold:0});
+          targets.forEach(function(el){ io.observe(el); });
+        } else { showAll(); }
+        var sweep=function(){ targets.forEach(function(el){ var r=el.getBoundingClientRect(); if(r.top<window.innerHeight && r.bottom>0) show(el); }); };
+        sweep();
+        window.addEventListener('load', sweep);
+        setTimeout(sweep,1800); setTimeout(sweep,4000);
+        setTimeout(showAll,7000);
+      }
+    }
+  }catch(e){}
+  /* modulo 2: porta adentro (folhas decorativas do hero) */
   try{
     if(!reduce){
-      var wrap=document.createElement('div');
-      wrap.className='fxu-door-wrap'; wrap.setAttribute('aria-hidden','true'); wrap.id='fxuDoors';
-      var dl=document.createElement('div'); dl.className='fxu-door fxu-door-l';
-      var dr=document.createElement('div'); dr.className='fxu-door fxu-door-r';
-      wrap.appendChild(dl); wrap.appendChild(dr);
-      document.body.appendChild(wrap);
-      requestAnimationFrame(function(){ requestAnimationFrame(function(){ wrap.classList.add('fxu-open'); }); });
-      setTimeout(function(){ if(wrap.parentNode) wrap.parentNode.removeChild(wrap); },1900);
+      var root=document.documentElement;
+      root.classList.add('u2-doors');
+      var open=function(){ root.classList.add('u2-open'); };
+      if(window.requestAnimationFrame) requestAnimationFrame(function(){ requestAnimationFrame(open); }); else open();
+      setTimeout(open,120);
+      setTimeout(function(){ root.classList.remove('u2-doors'); root.classList.remove('u2-open'); },2400);
     }
   }catch(e){}
+  /* modulo 3: botao ima nos CTAs verdes (so ponteiro fino) */
   try{
-    var h1=document.querySelector('.hero h1');
-    if(h1 && !h1.dataset.fxuSplit){
-      h1.dataset.fxuSplit='1';
-      var words=h1.textContent.trim().split(/\s+/);
-      h1.textContent='';
-      words.forEach(function(w,i){
-        var s=document.createElement('span'); s.className='fxu-word'; s.textContent=w;
-        s.style.transitionDelay=(i*0.07)+'s';
-        h1.appendChild(s);
-        if(i<words.length-1) h1.appendChild(document.createTextNode(' '));
-      });
-      var spans=h1.querySelectorAll('.fxu-word');
-      if(reduce){ spans.forEach(function(s){ s.classList.add('fxu-in'); }); }
-      else{
-        setTimeout(function(){ spans.forEach(function(s){ s.classList.add('fxu-in'); }); },650);
-        setTimeout(function(){ spans.forEach(function(s){ s.classList.add('fxu-in'); }); },4000);
-      }
-    }
-  }catch(e){}
-  var all=[];
-  try{
-    document.documentElement.classList.add('fxu-on');
-    var imgs=document.querySelectorAll('article.car img, .hero img');
-    imgs.forEach(function(im){ im.classList.add('fxu-curt'); all.push(im); });
-    var rvs=document.querySelectorAll('.form-grid .campo, .nota, .site-langbar');
-    rvs.forEach(function(el){ el.classList.add('fxu-rv'); all.push(el); });
-    function show(el){ el.classList.add('fxu-in'); }
-    function showAll(){ all.forEach(show); }
-    if(reduce){ showAll(); }
-    else{
-      if('IntersectionObserver' in window){
-        var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ show(en.target); io.unobserve(en.target); } }); },{threshold:0});
-        all.forEach(function(el){ io.observe(el); });
-      } else { showAll(); }
-      function sweep(){ all.forEach(function(el){ var r=el.getBoundingClientRect(); if(r.top<window.innerHeight && r.bottom>0) show(el); }); }
-      sweep(); window.addEventListener('load',sweep);
-      setTimeout(sweep,1800); setTimeout(sweep,4000); setTimeout(showAll,7000);
-    }
-  }catch(e){}
-  try{
-    if(!reduce && window.matchMedia('(hover:hover) and (pointer:fine)').matches){
-      var ctas=document.querySelectorAll('.hero .btn, #site .btn-green');
-      var main=ctas.length?ctas[0]:null;
-      if(main){
-        main.classList.add('fxu-magnet');
-        var zone=main.parentElement||main;
-        zone.addEventListener('mousemove',function(ev){
-          var r=main.getBoundingClientRect();
-          var dx=(ev.clientX-(r.left+r.width/2))*0.22;
-          var dy=(ev.clientY-(r.top+r.height/2))*0.30;
-          dx=Math.max(-10,Math.min(10,dx)); dy=Math.max(-8,Math.min(8,dy));
-          main.style.transform='translate('+dx+'px,'+dy+'px)';
+    if(!reduce && window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+      document.querySelectorAll('.btn-green').forEach(function(btn){
+        btn.addEventListener('mousemove',function(ev){
+          var r=btn.getBoundingClientRect();
+          var dx=(ev.clientX-(r.left+r.width/2))*0.18, dy=(ev.clientY-(r.top+r.height/2))*0.28;
+          dx=Math.max(-5,Math.min(5,dx)); dy=Math.max(-4,Math.min(4,dy));
+          btn.style.transform='translate('+dx+'px,'+dy+'px)';
         });
-        zone.addEventListener('mouseleave',function(){ main.style.transform=''; });
-      }
+        btn.addEventListener('mouseleave',function(){ btn.style.transform=''; });
+      });
     }
   }catch(e){}
+  /* modulo 4: regua de leitura e sombra do cabecalho */
   try{
-    var p=document.querySelector('#proposta .btn, footer .btn');
-    if(p && !reduce) p.classList.add('fxu-pulse');
+    if(!reduce){
+      var bar=document.createElement('div');
+      bar.id='u2-progress'; bar.setAttribute('aria-hidden','true');
+      document.body.appendChild(bar);
+      var head=document.querySelector('.topbar'), tick=false;
+      var upd=function(){
+        tick=false;
+        var h=document.documentElement;
+        var max=h.scrollHeight-window.innerHeight;
+        var p=max>0?(window.scrollY/max):0;
+        bar.style.transform='scaleX('+p+')';
+        if(head) head.classList.toggle('u2-shadow', window.scrollY>8);
+      };
+      window.addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(upd); } },{passive:true});
+      upd();
+    }
   }catch(e){}
-  try{ document.documentElement.classList.add('fxu-grain'); }catch(e){}
 })();
 </script>
-<script id="fxu-safety">
+<script id="u2-safety">
+/* rede de seguranca externa e separada: se o script principal falhar, nada fica preso */
 (function(){
-  function fin(){
-    try{
-      var d=document.getElementById('fxuDoors'); if(d&&d.parentNode) d.parentNode.removeChild(d);
-      document.querySelectorAll('.fxu-rv,.fxu-word,img.fxu-curt').forEach(function(el){ el.classList.add('fxu-in'); el.style.opacity='1'; });
-    }catch(e){}
-  }
-  setTimeout(fin,2600);
-  setTimeout(fin,8000);
-  window.addEventListener('load',function(){ setTimeout(fin,8500); });
+  function sweepVisible(){ document.querySelectorAll('.u2-rv').forEach(function(el){ var r=el.getBoundingClientRect(); if(r.top<window.innerHeight && r.bottom>0) el.classList.add('u2-in'); }); }
+  function all(){ document.querySelectorAll('.u2-rv').forEach(function(el){ el.classList.add('u2-in'); }); var h=document.documentElement; h.classList.remove('u2-doors'); h.classList.remove('u2-open'); }
+  setTimeout(sweepVisible,3500);
+  setTimeout(all,7200);
 })();
 </script>
 </body>
