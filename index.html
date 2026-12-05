@@ -491,5 +491,124 @@ html.fx-on .hero img{animation:fxKen 16s ease-in-out infinite alternate}
   }
 })();
 </script>
+
+<style id="fxu-style">
+/* ===== Camada ULTRA SatoTech: Porta Adentro + Cortina + Botao Ima (so apresentacao) ===== */
+html.fxu-on .fxu-rv{opacity:0;transform:translateY(20px);transition:opacity .8s cubic-bezier(.22,.61,.21,1),transform .8s cubic-bezier(.22,.61,.21,1)}
+html.fxu-on .fxu-rv.fxu-in{opacity:1;transform:none}
+.fxu-word{display:inline-block;opacity:0;transform:translateY(.35em);transition:opacity .6s cubic-bezier(.22,.61,.21,1),transform .6s cubic-bezier(.22,.61,.21,1)}
+.fxu-word.fxu-in{opacity:1;transform:none}
+html.fxu-on img.fxu-curt{clip-path:inset(0 100% 0 0);transition:clip-path .95s cubic-bezier(.22,.61,.21,1)}
+html.fxu-on img.fxu-curt.fxu-in{clip-path:inset(0 0 0 0)}
+html.fxu-grain body::after{content:"";position:fixed;inset:0;z-index:9990;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E")}
+.fxu-door-wrap{position:fixed;inset:0;z-index:10000;display:flex;pointer-events:none}
+.fxu-door{flex:1 1 50%;background:linear-gradient(135deg,#0b3d33,#0e7a5f);transition:transform 1.15s cubic-bezier(.7,0,.2,1)}
+.fxu-door-l{border-right:3px solid #d3ad46}
+.fxu-door-wrap.fxu-open .fxu-door-l{transform:translateX(-103%)}
+.fxu-door-wrap.fxu-open .fxu-door-r{transform:translateX(103%)}
+.fxu-magnet{transition:transform .35s cubic-bezier(.2,.9,.3,1.4)}
+.fxu-pulse{animation:fxuPulse 2.4s ease-in-out infinite}
+@keyframes fxuPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+@media (prefers-reduced-motion: reduce){
+  html.fxu-on .fxu-rv,.fxu-word{opacity:1;transform:none;transition:none}
+  html.fxu-on img.fxu-curt{clip-path:none;transition:none}
+  .fxu-pulse{animation:none}
+  .fxu-door-wrap{display:none}
+}
+</style>
+
+<script id="fxu-script">
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try{
+    if(!reduce){
+      var wrap=document.createElement('div');
+      wrap.className='fxu-door-wrap'; wrap.setAttribute('aria-hidden','true'); wrap.id='fxuDoors';
+      var dl=document.createElement('div'); dl.className='fxu-door fxu-door-l';
+      var dr=document.createElement('div'); dr.className='fxu-door fxu-door-r';
+      wrap.appendChild(dl); wrap.appendChild(dr);
+      document.body.appendChild(wrap);
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ wrap.classList.add('fxu-open'); }); });
+      setTimeout(function(){ if(wrap.parentNode) wrap.parentNode.removeChild(wrap); },1900);
+    }
+  }catch(e){}
+  try{
+    var h1=document.querySelector('.hero h1');
+    if(h1 && !h1.dataset.fxuSplit){
+      h1.dataset.fxuSplit='1';
+      var words=h1.textContent.trim().split(/\s+/);
+      h1.textContent='';
+      words.forEach(function(w,i){
+        var s=document.createElement('span'); s.className='fxu-word'; s.textContent=w;
+        s.style.transitionDelay=(i*0.07)+'s';
+        h1.appendChild(s);
+        if(i<words.length-1) h1.appendChild(document.createTextNode(' '));
+      });
+      var spans=h1.querySelectorAll('.fxu-word');
+      if(reduce){ spans.forEach(function(s){ s.classList.add('fxu-in'); }); }
+      else{
+        setTimeout(function(){ spans.forEach(function(s){ s.classList.add('fxu-in'); }); },650);
+        setTimeout(function(){ spans.forEach(function(s){ s.classList.add('fxu-in'); }); },4000);
+      }
+    }
+  }catch(e){}
+  var all=[];
+  try{
+    document.documentElement.classList.add('fxu-on');
+    var imgs=document.querySelectorAll('article.car img, .hero img');
+    imgs.forEach(function(im){ im.classList.add('fxu-curt'); all.push(im); });
+    var rvs=document.querySelectorAll('.form-grid .campo, .nota, .site-langbar');
+    rvs.forEach(function(el){ el.classList.add('fxu-rv'); all.push(el); });
+    function show(el){ el.classList.add('fxu-in'); }
+    function showAll(){ all.forEach(show); }
+    if(reduce){ showAll(); }
+    else{
+      if('IntersectionObserver' in window){
+        var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ show(en.target); io.unobserve(en.target); } }); },{threshold:0});
+        all.forEach(function(el){ io.observe(el); });
+      } else { showAll(); }
+      function sweep(){ all.forEach(function(el){ var r=el.getBoundingClientRect(); if(r.top<window.innerHeight && r.bottom>0) show(el); }); }
+      sweep(); window.addEventListener('load',sweep);
+      setTimeout(sweep,1800); setTimeout(sweep,4000); setTimeout(showAll,7000);
+    }
+  }catch(e){}
+  try{
+    if(!reduce && window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+      var ctas=document.querySelectorAll('.hero .btn, #site .btn-green');
+      var main=ctas.length?ctas[0]:null;
+      if(main){
+        main.classList.add('fxu-magnet');
+        var zone=main.parentElement||main;
+        zone.addEventListener('mousemove',function(ev){
+          var r=main.getBoundingClientRect();
+          var dx=(ev.clientX-(r.left+r.width/2))*0.22;
+          var dy=(ev.clientY-(r.top+r.height/2))*0.30;
+          dx=Math.max(-10,Math.min(10,dx)); dy=Math.max(-8,Math.min(8,dy));
+          main.style.transform='translate('+dx+'px,'+dy+'px)';
+        });
+        zone.addEventListener('mouseleave',function(){ main.style.transform=''; });
+      }
+    }
+  }catch(e){}
+  try{
+    var p=document.querySelector('#proposta .btn, footer .btn');
+    if(p && !reduce) p.classList.add('fxu-pulse');
+  }catch(e){}
+  try{ document.documentElement.classList.add('fxu-grain'); }catch(e){}
+})();
+</script>
+<script id="fxu-safety">
+(function(){
+  function fin(){
+    try{
+      var d=document.getElementById('fxuDoors'); if(d&&d.parentNode) d.parentNode.removeChild(d);
+      document.querySelectorAll('.fxu-rv,.fxu-word,img.fxu-curt').forEach(function(el){ el.classList.add('fxu-in'); el.style.opacity='1'; });
+    }catch(e){}
+  }
+  setTimeout(fin,2600);
+  setTimeout(fin,8000);
+  window.addEventListener('load',function(){ setTimeout(fin,8500); });
+})();
+</script>
 </body>
 </html>
